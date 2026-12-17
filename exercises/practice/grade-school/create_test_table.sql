@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS tests (
   test_code TEXT,
   task_id INTEGER DEFAULT NULL,
   -- Here are columns for the actual tests
-  property TEXT NOT NULL,
+  property TEXT NOT NULL, -- what is tested: roster, add or grade
   input TEXT NOT NULL, -- json object
   expected TEXT NOT NULL -- json array
 );
