@@ -1,7 +1,7 @@
 DROP TABLE IF EXISTS tests;
 
 CREATE TABLE IF NOT EXISTS tests (
-  -- uuid and description are taken from the test.toml file
+  -- uuid and description are taken from the tests.toml file
   uuid TEXT PRIMARY KEY,
   description TEXT NOT NULL,
   -- The following section is needed by the online test-runner
