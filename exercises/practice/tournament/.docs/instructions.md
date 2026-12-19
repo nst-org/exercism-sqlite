@@ -24,7 +24,7 @@ A win earns a team 3 points.
 A draw earns 1.
 A loss earns 0.
 
-The outcome is ordered by points, descending.
+Teams are ordered by points, highest first.
 In case of a tie, teams are ordered alphabetically.
 
 ## Input
