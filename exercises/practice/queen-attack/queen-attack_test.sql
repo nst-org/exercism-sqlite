@@ -15,6 +15,7 @@ UPDATE tests
    SET status = 'pass'
   FROM (SELECT white_row, white_col, black_row, black_col, result, error
           FROM "queen-attack") AS actual
+-- Identify a board case by comparing both queens' row and column coordinates.
  WHERE (actual.white_row, actual.white_col, actual.black_row, actual.black_col)
      = ( tests.white_row,  tests.white_col,  tests.black_row,  tests.black_col)
    AND (actual.result = tests.expected_result
