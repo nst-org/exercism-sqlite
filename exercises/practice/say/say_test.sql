@@ -35,7 +35,7 @@ WHERE
 UPDATE tests
 SET
   message = (
-    'Result for "' || actual.NUMBER || '"' || ' is <' || PRINTF(
+    'Result for "' || tests.number || '"' || ' is <' || PRINTF(
       'result=%s and error="%s"',
       COALESCE(actual.result, 'NULL'),
       COALESCE(actual.error, 'NULL')
@@ -48,14 +48,15 @@ SET
 FROM
   (
     SELECT
-      number,
-      result,
-      error
+      tests.number,
+      say.result,
+      say.error
     FROM
-      say
+      tests
+      LEFT JOIN say ON say.number = tests.number
   ) AS actual
 WHERE
-  (actual.number) = tests.number
+  actual.number = tests.number
   AND tests.status = 'fail';
 
 -- Save results to ./output.json (needed by the online test-runner)
